@@ -1,0 +1,214 @@
+{
+  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "checkedAt": "2026-12-02T10:09:09.214Z",
+  "market": {
+    "source": "geckoterminal",
+    "name": "Bonk",
+    "symbol": "Bonk",
+    "priceUsd": 0.000002153135023,
+    "priceChange24h": -0.96,
+    "liquidityUsd": 1425163.4575754,
+    "deepestPoolUsd": 215892.6871,
+    "fdvUsd": 189463532.105581,
+    "marketCapUsd": 189463532.592773,
+    "volume24h": 8578359.38935812,
+    "buys24h": 71933,
+    "sells24h": 68054,
+    "oldestPoolHours": 23718.957281666666,
+    "newestPoolHours": 6.430892777777777,
+    "pools": [
+      {
+        "name": "Bonk / USDC",
+        "dex": "meteora",
+        "reserveUsd": 200217.8863,
+        "volume24h": 2845808.69527448,
+        "createdAt": "2026-05-01T01:08:20Z",
+        "ageHours": 5169.013670555555,
+        "priceUsd": 0.000002144027426,
+        "priceChange24h": -1.93,
+        "buys24h": 29056,
+        "sells24h": 28232,
+        "buyers24h": 5047,
+        "sellers24h": 4619
+      },
+      {
+        "name": "Bonk / SOL",
+        "dex": "orca",
+        "reserveUsd": 215892.6871,
+        "volume24h": 2159706.75430674,
+        "createdAt": "2026-05-01T00:00:04Z",
+        "ageHours": 5170.151448333333,
+        "priceUsd": 0.000002159881829,
+        "priceChange24h": -0.96,
+        "buys24h": 32409,
+        "sells24h": 27449,
+        "buyers24h": 7327,
+        "sellers24h": 6645
+      },
+      {
+        "name": "Bonk / USDC",
+        "dex": "zerofi",
+        "reserveUsd": 65040.3803,
+        "volume24h": 41289.1969482191,
+        "createdAt": "2026-06-16T19:28:58Z",
+        "ageHours": 4046.6697816666665,
+        "priceUsd": 0.000002159200241,
+        "priceChange24h": -1.23,
+        "buys24h": 769,
+        "sells24h": 733,
+        "buyers24h": 415,
+        "sellers24h": 472
+      },
+      {
+        "name": "LUCKYDOG / Bonk",
+        "dex": "raydium",
+        "reserveUsd": 5876.9648,
+        "volume24h": 243105.894583238,
+        "createdAt": "2026-12-02T02:56:40Z",
+        "ageHours": 7.208115,
+        "priceUsd": 0.000005618327601,
+        "priceChange24h": 1.3,
+        "buys24h": 2686,
+        "sells24h": 3726,
+        "buyers24h": 1005,
+        "sellers24h": 1064
+      },
+      {
+        "name": "KNOB / Bonk",
+        "dex": "raydium",
+        "reserveUsd": 4187.1766,
+        "volume24h": 244459.049056992,
+        "createdAt": "2026-12-02T03:43:18Z",
+        "ageHours": 6.430892777777777,
+        "priceUsd": 0.000002789905855,
+        "priceChange24h": 1.02,
+        "buys24h": 3319,
+        "sells24h": 4041,
+        "buyers24h": 1241,
+        "sellers24h": 1355
+      },
+      {
+        "name": "Bonk / SOL",
+        "dex": "meteora",
+        "reserveUsd": 50585.2269,
+        "volume24h": 20131.2109615846,
+        "createdAt": "2024-03-19T03:11:43Z",
+        "ageHours": 23718.957281666666,
+        "priceUsd": 0.000002182112381,
+        "priceChange24h": -0.55,
+        "buys24h": 163,
+        "sells24h": 164,
+        "buyers24h": 92,
+        "sellers24h": 93
+      },
+      {
+        "name": "BaoBao / Bonk",
+        "dex": "letsbonk-fun",
+        "reserveUsd": 12188.869,
+        "volume24h": 55212.5533567802,
+        "createdAt": "2026-12-02T03:20:30Z",
+        "ageHours": 6.810892777777778,
+        "priceUsd": 0.00002985458396,
+        "priceChange24h": 0.16,
+        "buys24h": 551,
+        "sells24h": 962,
+        "buyers24h": 318,
+        "sellers24h": 474
+      },
+      {
+        "name": "Bonk / SOL",
+        "dex": "meteora",
+        "reserveUsd": 4708.5383,
+        "volume24h": 110946.965981991,
+        "createdAt": "2024-05-10T09:34:00Z",
+        "ageHours": 22464.585892777777,
+        "priceUsd": 0.000002163114115,
+        "priceChange24h": -1.02,
+        "buys24h": 2980,
+        "sells24h": 2747,
+        "buyers24h": 1137,
+        "sellers24h": 1123
+      }
+    ],
+    "totalSupply": 8799426421857827000
+  },
+  "solana": {
+    "mint": {
+      "exists": true,
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "supply": 0,
+      "decimals": 5,
+      "mintAuthority": null,
+      "freezeAuthority": null
+    },
+    "holders": {
+      "available": false,
+      "accounts": 0,
+      "top1Share": null,
+      "top10Share": null,
+      "reason": "this RPC rate-limits getTokenLargestAccounts; set HOLDER_RPC to an endpoint that allows it"
+    }
+  },
+  "judgement": {
+    "score": 0.842257519531556,
+    "scoreOutOf100": 84,
+    "verdict": {
+      "floor": 0.75,
+      "key": "clear",
+      "headline": "No obvious red flags in the public data."
+    },
+    "dimensions": [
+      {
+        "key": "liquidity",
+        "label": "Can you get out again",
+        "weight": 0.28,
+        "score": 0.9857520796998478,
+        "note": "1,425,163 USD of pool liquidity, deepest pool 215,893 USD.",
+        "estimated": false
+      },
+      {
+        "key": "authorities",
+        "label": "Who can still change the rules",
+        "weight": 0.22,
+        "score": 1,
+        "note": "mint authority is revoked, freeze authority is revoked.",
+        "estimated": false
+      },
+      {
+        "key": "concentration",
+        "label": "How much one wallet can dump",
+        "weight": 0.22,
+        "score": 0.5,
+        "note": "Holder distribution unavailable (this RPC rate-limits getTokenLargestAccounts; set HOLDER_RPC to an endpoint that allows it) — not scored.",
+        "estimated": true
+      },
+      {
+        "key": "age",
+        "label": "How long it has existed",
+        "weight": 0.16,
+        "score": 1,
+        "note": "oldest pool is 988.3 days old.",
+        "estimated": false
+      },
+      {
+        "key": "flow",
+        "label": "Which way the money is going",
+        "weight": 0.12,
+        "score": 0.6353911434633216,
+        "note": "71933 buys vs 68054 sells in the last 24h (51% buys).",
+        "estimated": false
+      }
+    ],
+    "weakest": {
+      "key": "flow",
+      "label": "Which way the money is going",
+      "weight": 0.12,
+      "score": 0.6353911434633216,
+      "note": "71933 buys vs 68054 sells in the last 24h (51% buys).",
+      "estimated": false
+    },
+    "estimatedShare": 0.22
+  },
+  "signalsUsed": 4,
+  "signalsTotal": 5
+}

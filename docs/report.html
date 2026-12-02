@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><title>soltoken-check report</title>
+<style>
+  body { margin:0; background:#0b0d10; }
+  .win { width: 980px; padding: 22px 26px 26px; font: 13.5px/1.45 ui-monospace,"Cascadia Mono",Menlo,monospace; color:#dfe7ef; }
+  .bar { display:flex; gap:7px; align-items:center; margin-bottom:16px; }
+  .dot { width:11px; height:11px; border-radius:50%; }
+  .title { color:#6f7b88; font-size:12px; margin-left:8px; }
+  pre { margin:0; white-space:pre-wrap; }
+  .h { color:#9fb6c9; }
+</style>
+<div class="win">
+  <div class="bar">
+    <div class="dot" style="background:#ef5b5b"></div>
+    <div class="dot" style="background:#f2b544"></div>
+    <div class="dot" style="background:#35d07f"></div>
+    <div class="title">node src/cli.js EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</div>
+  </div>
+  <pre>﻿
+  USD Coin (USDC)
+  EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+
+  WARN  65/100  Workable, but one of these numbers is doing the heavy lifting.   (scored on 4/5 signals, 22% of the weight estimated)
+
+  Price and pools
+    price            $1.00  24h 0.0%
+    liquidity        $314.32M   deepest pool it trades in $9.97B
+    volume 24h       $595.12M
+    fdv              $8.39B
+    pools            8   oldest 215.4d
+    trades 24h       42349 buys / 39219 sells
+
+  Supply control
+    mint authority   BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG
+    freeze authority 7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar
+    decimals         6
+    top 1 / top 10   unavailable — this RPC rate-limits getTokenLargestAccounts; set HOLDER_RPC to an endpoint that allows it
+
+  Score breakdown
+    Can you get out again          ████████████ 100  (weight 0.28)
+      314,318,689 USD of pool liquidity, deepest pool 9,971,313,480 USD.
+    Who can still change the rules █░░░░░░░░░░░  10  (weight 0.22)
+      the deployer can still mint new tokens, the deployer can freeze your wallet.
+    How much one wallet can dump   ██████░░░░░░  50  (weight 0.22)
+      Holder distribution unavailable (this RPC rate-limits getTokenLargestAccounts; set HOLDER_RPC to an endpoint that allows it) — not scored.
+    How long it has existed        ████████████ 100  (weight 0.16)
+      oldest pool is 215.4 days old.
+    Which way the money is going   ████████░░░░  64  (weight 0.12)
+      42349 buys vs 39219 sells in the last 24h (52% buys).
+
+  What to check yourself — these are outside the data
+    - whether a sell actually goes through (honeypot / transfer fee / pause)
+    - who is behind the token, and whether the liquidity is locked
+    - whether the top wallet is the deployer or a locked treasury
+
+  data: geckoterminal + Solana RPC   checked 2026-12-02T10:10:46.189Z
+</pre>
+</div>

@@ -1,0 +1,38 @@
+﻿
+  Bonk (Bonk)
+  DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+
+  OK    84/100  No obvious red flags in the public data.   (scored on 4/5 signals, 22% of the weight estimated)
+
+  Price and pools
+    price            $0.00000215  24h -0.8%
+    liquidity        $1.42M   deepest pool it trades in $215.8k
+    volume 24h       $8.58M
+    fdv              $189.46M
+    pools            8   oldest 988.3d
+    trades 24h       71938 buys / 68055 sells
+
+  Supply control
+    mint authority   revoked
+    freeze authority revoked
+    decimals         5
+    top 1 / top 10   unavailable — this RPC rate-limits getTokenLargestAccounts; set HOLDER_RPC to an endpoint that allows it
+
+  Score breakdown
+    Can you get out again          ████████████  99  (weight 0.28)
+      1,424,524 USD of pool liquidity, deepest pool 215,811 USD.
+    Who can still change the rules ████████████ 100  (weight 0.22)
+      mint authority is revoked, freeze authority is revoked.
+    How much one wallet can dump   ██████░░░░░░  50  (weight 0.22)
+      Holder distribution unavailable (this RPC rate-limits getTokenLargestAccounts; set HOLDER_RPC to an endpoint that allows it) — not scored.
+    How long it has existed        ████████████ 100  (weight 0.16)
+      oldest pool is 988.3 days old.
+    Which way the money is going   ████████░░░░  64  (weight 0.12)
+      71938 buys vs 68055 sells in the last 24h (51% buys).
+
+  What to check yourself — these are outside the data
+    - whether a sell actually goes through (honeypot / transfer fee / pause)
+    - who is behind the token, and whether the liquidity is locked
+    - whether the top wallet is the deployer or a locked treasury
+
+  data: geckoterminal + Solana RPC   checked 2026-12-02T10:10:47.388Z
