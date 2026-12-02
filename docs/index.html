@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>soltoken-check — read a Solana token before you buy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #0b0d10; --panel: #12161b; --line: #1f262e; --ink: #e8edf3; --dim: #8b98a7;
+    --ok: #35d07f; --warn: #f2b544; --risk: #f08a3c; --stop: #ef5b5b; --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 28px 32px 8px; }
+  h1 { margin: 0; font-size: 20px; letter-spacing: .2px; }
+  h1 span { color: var(--dim); font-weight: 400; }
+  .sub { color: var(--dim); font-size: 13px; margin-top: 6px; max-width: 60ch; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 18px 32px 0; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 7px 12px;
+          border-radius: 999px; cursor: pointer; font: 12px var(--mono); }
+  .chip:hover { border-color: #31404d; }
+  .chip[aria-pressed="true"] { border-color: #3d5768; background: #182028; }
+  main { padding: 18px 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .headline { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .score { font: 700 44px/1 var(--mono); }
+  .verdict { font-size: 15px; }
+  .meta { color: var(--dim); font: 12px var(--mono); margin-top: 8px; word-break: break-all; }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font: 11px var(--mono); letter-spacing: .5px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; }
+  .stat .k { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .8px; }
+  .stat .v { font: 600 17px var(--mono); margin-top: 3px; }
+  .rows { margin-top: 22px; display: grid; gap: 14px; }
+  .row .top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+  .row .why { color: var(--dim); font-size: 12px; margin-top: 4px; }
+  .track { height: 6px; background: #1b232b; border-radius: 999px; overflow: hidden; margin-top: 7px; }
+  .fill { height: 100%; border-radius: 999px; }
+  .side h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .9px; color: var(--dim); margin: 0 0 10px; }
+  .side ul { margin: 0 0 22px; padding-left: 18px; color: #c3ccd6; font-size: 13px; }
+  .side li { margin-bottom: 7px; }
+  code { font: 12px var(--mono); background: #0e1216; border: 1px solid var(--line); padding: 2px 6px; border-radius: 5px; }
+  pre { font: 12px var(--mono); background: #0e1216; border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow: auto; }
+  footer { color: var(--dim); font-size: 12px; padding: 0 32px 40px; max-width: 70ch; }
+  a { color: #7fb3d5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>soltoken-check <span>— the two minutes before you buy</span></h1>
+  <p class="sub">Paste a Solana mint, get the five numbers that decide whether you can get your money back:
+     exit liquidity, who can still mint or freeze, how old it is, which way the trades went, and how concentrated the holders are.</p>
+  <p class="sub" style="color:#6f7b88">This page shows real reports produced by the CLI. The live checks run locally: <code>npx soltoken-check &lt;mint&gt;</code></p>
+</header>
+
+<div class="chips" id="chips"></div>
+<main>
+  <section class="card" id="report" aria-live="polite"></section>
+  <aside class="side">
+    <h2>What the numbers cannot see</h2>
+    <ul>
+      <li>whether a sell actually goes through (honeypot, transfer fee, pause switch)</li>
+      <li>who is behind the token, and whether the liquidity is locked</li>
+      <li>whether the top wallet is the deployer or a locked treasury</li>
+    </ul>
+    <h2>Run it yourself</h2>
+    <pre>git clone https://github.com/Jonesc2321601/soltoken-check
+cd soltoken-check
+cp .env.example .env
+node src/cli.js &lt;mint&gt;
+
+# machine-readable, for an agent:
+node src/cli.js &lt;mint&gt; --json</pre>
+    <h2>Data</h2>
+    <ul>
+      <li>Coingecko onchain API — pools, price, volume, trades (GeckoTerminal public dataset when no key is set)</li>
+      <li>Solana RPC — mint authority, freeze authority, supply, largest accounts</li>
+    </ul>
+  </aside>
+</main>
+<footer>
+  Built for the Coingecko × Superteam “Long Tail” hackathon, Consumer Apps track. Reports are point-in-time:
+  liquidity and holders change within minutes, so re-run before you size a position.
+</footer>
+<script src="samples.js"></script>
+<script>
+const TOKENS = [
+  { id: 'usdc', label: 'USDC' },
+  { id: 'wsol', label: 'wrapped SOL' },
+  { id: 'bonk', label: 'BONK' },
+  { id: 'jup', label: 'JUP' },
+  { id: 'wif', label: 'WIF' },
+];
+
+const COLOR = { clear: 'var(--ok)', caution: 'var(--warn)', risky: 'var(--risk)', avoid: 'var(--stop)' };
+const GLYPH = { clear: 'no obvious red flags', caution: 'one number is doing the work', risky: 'several ways to lose', avoid: 'this is how buyers get drained' };
+
+const money = (v) => {
+  if (v == null || !isFinite(v)) return 'n/a';
+  if (v >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B';
+  if (v >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'M';
+  if (v >= 1e3) return '$' + (v / 1e3).toFixed(1) + 'k';
+  return '$' + (v >= 1 ? v.toFixed(2) : v.toPrecision(3));
+};
+const pct = (v) => (v == null || !isFinite(v)) ? 'n/a' : (v * 100).toFixed(1) + '%';
+const age = (h) => h == null ? 'unknown' : (h < 48 ? h.toFixed(1) + 'h' : (h / 24).toFixed(1) + 'd');
+
+function render(result) {
+  const j = result.judgement;
+  const m = result.market;
+  const s = result.solana;
+  const color = COLOR[j.verdict.key];
+  const used = j.dimensions.filter((d) => !d.estimated).length;
+  const partial = j.estimatedShare > 0
+    ? ` · scored on ${used}/${j.dimensions.length} signals, ${Math.round(j.estimatedShare * 100)}% of the weight estimated`
+    : '';
+
+  const rows = j.dimensions.map((d) => `
+    <div class="row">
+      <div class="top"><span>${d.label}</span><span style="font-family:var(--mono)">${Math.round(d.score * 100)}</span></div>
+      <div class="track"><div class="fill" style="width:${Math.round(d.score * 100)}%;background:${d.estimated ? '#39434e' : color}"></div></div>
+      <div class="why">${d.note}</div>
+    </div>`).join('');
+
+  document.getElementById('report').innerHTML = `
+    <div class="headline">
+      <div class="score" style="color:${color}">${j.scoreOutOf100}</div>
+      <div>
+        <div class="verdict">${m.name || 'Unknown token'}${m.symbol ? ` (${m.symbol})` : ''}</div>
+        <div class="meta">${result.mint}</div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <span class="pill" style="background:${color}22;color:${color};border:1px solid ${color}55">${j.verdict.key.toUpperCase()}</span>
+        <div class="why" style="max-width:34ch">${j.verdict.headline}${partial}</div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="k">price</div><div class="v">${money(m.priceUsd)}</div></div>
+      <div class="stat"><div class="k">liquidity</div><div class="v">${money(m.liquidityUsd)}</div></div>
+      <div class="stat"><div class="k">volume 24h</div><div class="v">${money(m.volume24h)}</div></div>
+      <div class="stat"><div class="k">oldest pool</div><div class="v">${age(m.oldestPoolHours)}</div></div>
+      <div class="stat"><div class="k">mint authority</div><div class="v" style="font-size:13px">${s.mint.mintAuthority ? 'live' : 'revoked'}</div></div>
+      <div class="stat"><div class="k">freeze authority</div><div class="v" style="font-size:13px">${s.mint.freezeAuthority ? 'live' : 'revoked'}</div></div>
+      <div class="stat"><div class="k">top 10 holders</div><div class="v" style="font-size:13px">${s.holders?.available ? pct(s.holders.top10Share) : 'not read'}</div></div>
+      <div class="stat"><div class="k">trades 24h</div><div class="v" style="font-size:13px">${m.buys24h == null ? 'n/a' : m.buys24h + 'B / ' + m.sells24h + 'S'}</div></div>
+    </div>
+    <div class="rows">${rows}</div>`;
+}
+
+async function pick(id) {
+  for (const chip of document.querySelectorAll('.chip')) {
+    chip.setAttribute('aria-pressed', String(chip.dataset.id === id));
+  }
+  // Opened straight from disk the fetch is blocked, so the bundled copy is used.
+  if (window.SAMPLES?.[id]) {
+    render(window.SAMPLES[id]);
+    return;
+  }
+  try {
+    const res = await fetch(`samples/${id}.json`);
+    render(await res.json());
+  } catch (error) {
+    document.getElementById('report').innerHTML =
+      `<p style="color:var(--dim)">Could not load <code>samples/${id}.json</code>. Serve this folder over HTTP
+       (<code>python3 -m http.server</code>) or open the GitHub Pages copy.</p>`;
+  }
+}
+
+const chips = document.getElementById('chips');
+for (const token of TOKENS) {
+  const button = document.createElement('button');
+  button.className = 'chip';
+  button.dataset.id = token.id;
+  button.textContent = token.label;
+  button.addEventListener('click', () => pick(token.id));
+  chips.append(button);
+}
+pick(TOKENS[0].id);
+</script>
+</body>
+</html>

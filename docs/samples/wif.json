@@ -1,0 +1,214 @@
+{
+  "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+  "checkedAt": "2026-12-02T10:09:13.975Z",
+  "market": {
+    "source": "geckoterminal",
+    "name": "dogwifhat",
+    "symbol": "$WIF",
+    "priceUsd": 0.1357170629,
+    "priceChange24h": -2.52,
+    "liquidityUsd": 2689970.9637520593,
+    "deepestPoolUsd": 3960443.9532,
+    "fdvUsd": 135559125.325443,
+    "marketCapUsd": 135571355.961308,
+    "volume24h": 258589.14773098,
+    "buys24h": 4015,
+    "sells24h": 3960,
+    "oldestPoolHours": 26581.986104166666,
+    "newestPoolHours": 10.515548611111111,
+    "pools": [
+      {
+        "name": "$WIF / SOL",
+        "dex": "raydium",
+        "reserveUsd": 3960443.9532,
+        "volume24h": 184183.604844436,
+        "createdAt": "2023-11-20T20:10:04Z",
+        "ageHours": 26581.986104166666,
+        "priceUsd": 0.1357170629,
+        "priceChange24h": -2.52,
+        "buys24h": 618,
+        "sells24h": 769,
+        "buyers24h": 61,
+        "sellers24h": 75
+      },
+      {
+        "name": "$WIF / SOL",
+        "dex": "orca",
+        "reserveUsd": 99299.5216,
+        "volume24h": 59265.8527003251,
+        "createdAt": "2026-05-01T00:00:06Z",
+        "ageHours": 5170.152215277778,
+        "priceUsd": 0.1358912519,
+        "priceChange24h": -2.39,
+        "buys24h": 3097,
+        "sells24h": 2726,
+        "buyers24h": 765,
+        "sellers24h": 663
+      },
+      {
+        "name": "wifout / $WIF",
+        "dex": "raydium",
+        "reserveUsd": 21563.9372,
+        "volume24h": 4196.1816615137,
+        "createdAt": "2026-09-15T14:20:58Z",
+        "ageHours": 1867.8044375,
+        "priceUsd": 0.00006585620444,
+        "priceChange24h": -1.76,
+        "buys24h": 33,
+        "sells24h": 20,
+        "buyers24h": 16,
+        "sellers24h": 12
+      },
+      {
+        "name": "$WIF / USDC",
+        "dex": "meteora",
+        "reserveUsd": 14035.6251,
+        "volume24h": 3373.8440926985,
+        "createdAt": "2024-07-18T20:36:01Z",
+        "ageHours": 20797.553604166667,
+        "priceUsd": 0.1354354737,
+        "priceChange24h": -10.7,
+        "buys24h": 1,
+        "sells24h": 12,
+        "buyers24h": 1,
+        "sellers24h": 11
+      },
+      {
+        "name": "ONE / $WIF",
+        "dex": "pump-fun",
+        "reserveUsd": 2416.5419,
+        "volume24h": 3328.2446075467,
+        "createdAt": "2026-12-01T18:30:38Z",
+        "ageHours": 15.64332638888889,
+        "priceUsd": 0.000003083010174,
+        "priceChange24h": -0.26,
+        "buys24h": 25,
+        "sells24h": 20,
+        "buyers24h": 14,
+        "sellers24h": 12
+      },
+      {
+        "name": "$WIF / USDC",
+        "dex": "orca",
+        "reserveUsd": 7346.5455,
+        "volume24h": 844.8895427599,
+        "createdAt": "2023-12-10T19:43:03Z",
+        "ageHours": 26102.436381944444,
+        "priceUsd": 0.1358179292,
+        "priceChange24h": -2.74,
+        "buys24h": 217,
+        "sells24h": 337,
+        "buyers24h": 158,
+        "sellers24h": 204
+      },
+      {
+        "name": "$WIF / SOL",
+        "dex": "orca",
+        "reserveUsd": 12883.041,
+        "volume24h": 126.7397977585,
+        "createdAt": "2023-12-11T23:23:03Z",
+        "ageHours": 26074.769715277776,
+        "priceUsd": 0.1361352272,
+        "priceChange24h": -2.21,
+        "buys24h": 16,
+        "sells24h": 65,
+        "buyers24h": 12,
+        "sellers24h": 48
+      },
+      {
+        "name": "BWH / $WIF",
+        "dex": "pump-fun",
+        "reserveUsd": 2428.8325,
+        "volume24h": 496.9059199344,
+        "createdAt": "2026-12-01T23:38:18Z",
+        "ageHours": 10.515548611111111,
+        "priceUsd": 0.000003067004667,
+        "priceChange24h": -0.06,
+        "buys24h": 8,
+        "sells24h": 11,
+        "buyers24h": 7,
+        "sellers24h": 7
+      }
+    ],
+    "totalSupply": 998836273369341
+  },
+  "solana": {
+    "mint": {
+      "exists": true,
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "supply": 0,
+      "decimals": 6,
+      "mintAuthority": null,
+      "freezeAuthority": null
+    },
+    "holders": {
+      "available": false,
+      "accounts": 0,
+      "top1Share": null,
+      "top10Share": null,
+      "reason": "this RPC rate-limits getTokenLargestAccounts; set HOLDER_RPC to an endpoint that allows it"
+    }
+  },
+  "judgement": {
+    "score": 0.8453103448275863,
+    "scoreOutOf100": 85,
+    "verdict": {
+      "floor": 0.75,
+      "key": "clear",
+      "headline": "No obvious red flags in the public data."
+    },
+    "dimensions": [
+      {
+        "key": "liquidity",
+        "label": "Can you get out again",
+        "weight": 0.28,
+        "score": 1,
+        "note": "2,689,971 USD of pool liquidity, deepest pool 3,960,444 USD.",
+        "estimated": false
+      },
+      {
+        "key": "authorities",
+        "label": "Who can still change the rules",
+        "weight": 0.22,
+        "score": 1,
+        "note": "mint authority is revoked, freeze authority is revoked.",
+        "estimated": false
+      },
+      {
+        "key": "concentration",
+        "label": "How much one wallet can dump",
+        "weight": 0.22,
+        "score": 0.5,
+        "note": "Holder distribution unavailable (this RPC rate-limits getTokenLargestAccounts; set HOLDER_RPC to an endpoint that allows it) — not scored.",
+        "estimated": true
+      },
+      {
+        "key": "age",
+        "label": "How long it has existed",
+        "weight": 0.16,
+        "score": 1,
+        "note": "oldest pool is 1107.6 days old.",
+        "estimated": false
+      },
+      {
+        "key": "flow",
+        "label": "Which way the money is going",
+        "weight": 0.12,
+        "score": 0.6275862068965518,
+        "note": "4015 buys vs 3960 sells in the last 24h (50% buys).",
+        "estimated": false
+      }
+    ],
+    "weakest": {
+      "key": "flow",
+      "label": "Which way the money is going",
+      "weight": 0.12,
+      "score": 0.6275862068965518,
+      "note": "4015 buys vs 3960 sells in the last 24h (50% buys).",
+      "estimated": false
+    },
+    "estimatedShare": 0.22
+  },
+  "signalsUsed": 4,
+  "signalsTotal": 5
+}
