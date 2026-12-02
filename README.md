@@ -112,9 +112,12 @@ The scoring rules are pinned by assertions with fake data, so no network is need
 
 ## Demo
 
-`demo/index.html` renders five real reports (USDC, wrapped SOL, BONK, JUP, WIF) that the CLI
-produced. Open it from disk, or serve `demo/` over HTTP. Each report is a snapshot — the CLI is
-what does live checks.
+Live page: <https://jonesc2321601.github.io/soltoken-check/> — it renders five real reports (USDC,
+wrapped SOL, BONK, JUP, WIF) that the CLI produced, from `demo/` (the same files are copied to
+`docs/` for Pages). Each report is a snapshot; the CLI is what does live checks.
+
+Walkthrough video (56 s, no audio narration, captions on screen):
+<https://jonesc2321601.github.io/soltoken-check/demo.mp4> — it is also embedded on the demo page.
 
 ## What is new since 2026-12-01
 
