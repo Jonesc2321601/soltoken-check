@@ -42,7 +42,7 @@ Optional `npx` path once published: `npx soltoken-check <mint>`.
 ### Environment
 
 `.env` lives in the working directory; real environment variables win over it.
-Nothing here is required — the tool runs with no configuration at all.
+Nothing here is required. The tool runs with no configuration at all.
 
 | key | why you would set it |
 | --- | --- |
@@ -53,16 +53,16 @@ Nothing here is required — the tool runs with no configuration at all.
 | `CG_PROXY` | prefix for a relay, e.g. `https://r.jina.ai/`, for networks that cannot reach the API directly |
 | `HTTP_TIMEOUT_MS` | request timeout, default 20000 |
 
-`.env.example` is the template and contains no keys — the tool never needs one committed.
+`.env.example` is the template and contains no keys. The tool never needs one committed.
 
 ## How the Coingecko API is used
 
 Two endpoints, both onchain:
 
-- `GET /onchain/networks/solana/tokens/{mint}/pools` — the pools this token trades in, with
+- `GET /onchain/networks/solana/tokens/{mint}/pools`: the pools this token trades in, with
   `reserve_in_usd`, `volume_usd.h24`, `transactions.h24.{buys,sells}` and `pool_created_at`.
   Exit liquidity and pool age come from here; the oldest pool is the age signal.
-- `GET /onchain/networks/solana/tokens/{mint}/info` — name, symbol, price, fdv, market cap.
+- `GET /onchain/networks/solana/tokens/{mint}/info`: name, symbol, price, fdv, market cap.
 
 Without a key the same shapes are read from Coingecko's public GeckoTerminal dataset
 (`api.geckoterminal.com/api/v2`), so the tool works for a judge who has no key. The
@@ -112,12 +112,12 @@ The scoring rules are pinned by assertions with fake data, so no network is need
 
 ## Demo
 
-Live page: <https://jonesc2321601.github.io/soltoken-check/> — it renders five real reports (USDC,
+Live page: <https://jonesc2321601.github.io/soltoken-check/>. It renders five real reports (USDC,
 wrapped SOL, BONK, JUP, WIF) that the CLI produced, from `demo/` (the same files are copied to
 `docs/` for Pages). Each report is a snapshot; the CLI is what does live checks.
 
 Walkthrough video (56 s, no audio narration, captions on screen):
-<https://jonesc2321601.github.io/soltoken-check/demo.mp4> — it is also embedded on the demo page.
+<https://jonesc2321601.github.io/soltoken-check/demo.mp4>. The demo page embeds the same file.
 
 ## What is new since 2026-12-01
 
